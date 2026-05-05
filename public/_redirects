@@ -1,0 +1,15 @@
+# Pretty URLs - map /page to /page.html
+/about            /about.html            200
+/contact          /contact.html          200
+/rooms            /rooms.html            200
+/amenities        /amenities.html        200
+/booking          /booking.html          200
+/dining           /dining.html           200
+/experiences      /experiences.html      200
+/gallery          /gallery.html          200
+/admin            /admin.html            200
+/room-deluxe      /room-deluxe.html      200
+/virtual-tour     /virtual-tour.html     200
+
+# Fallback for SPA routing if needed (though this is an MPA)
+# /* /index.html 200

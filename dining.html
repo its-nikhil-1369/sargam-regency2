@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dining - Hotel Sargam Dhule</title>
+    <meta name="description" content="Savor exquisite flavors at Hotel Sargam's fine dining restaurant.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="./src/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c5a059">
+    <style>
+        /* Menu Modal Styles */
+        .menu-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .menu-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .menu-content {
+            background: var(--bg);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--primary);
+            position: relative;
+            padding: 40px;
+        }
+
+        .menu-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .menu-section {
+            margin-bottom: 40px;
+        }
+
+        .menu-section h3 {
+            color: var(--primary);
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .menu-item div strong {
+            display: block;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .menu-item div p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .menu-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Chef's Special Card */
+        .special-card {
+            background: var(--bg-alt);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .special-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav style="display: flex; justify-content: space-between; align-items: center;">
+                <!-- 1. Logo Left -->
+                <a href="index.html" class="logo">SARGAM<span>.</span></a>
+
+                <!-- 2. Navigation Right -->
+                <div style="display: flex; align-items: center;">
+                    <ul class="nav-links" style="margin-right: 20px;">
+                        <li class="mobile-nav-only">
+                            <div class="menu-mobile-header">
+                                <a href="index.html" class="logo">SARGAM<span>.</span></a>
+                                <h2 class="menu-mobile-title">Discover Sargam</h2>
+                            </div>
+                        </li>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                        <li class="mobile-nav-only"><a href="rooms.html"><i class="fas fa-bed"></i> Rooms & Suites</a>
+                        </li>
+                        <li class="mobile-nav-only"><a href="dining.html" class="active"><i class="fas fa-utensils"></i>
+                                Fine Dining</a></li>
+                        <li class="mobile-nav-only"><a href="experiences.html"><i class="fas fa-glass-cheers"></i>
+                                Experiences</a></li>
+                        <li class="mobile-nav-only"><a href="amenities.html"><i class="fas fa-spa"></i> Amenities</a>
+                        </li>
+                        <li class="mobile-nav-only"><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a>
+                        </li>
+                        <li class="mobile-nav-only"><a href="virtual-tour.html"><i class="fas fa-vr-cardboard"></i>
+                                Virtual Tour</a></li>
+                    </ul>
+                    <div class="explore-menu-wrapper">
+                        <button id="explore-btn" class="btn btn-outline"
+                            style="padding: 10px 20px; font-size: 0.8rem; border-radius: 30px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-bars"></i> Explore
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Toggle (Standard) -->
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="section-padding"
+            style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('./assets/hero.png'); background-size: cover; background-position: center; height: 50vh; display: flex; align-items: center; justify-content: center; text-align: center;">
+            <div class="container">
+                <span
+                    style="color: var(--primary); letter-spacing: 5px; text-transform: uppercase; font-weight: 600;">Culinary
+                    Excellence</span>
+                <h1 class="text-gradient" style="font-size: 4rem;">The Grand Restaurant</h1>
+            </div>
+        </section>
+
+        <!-- Intro & Menu Button -->
+        <section class="section-padding">
+            <div class="container">
+                <div style="text-align: center; max-width: 800px; margin: 0 auto 60px;">
+                    <h2 class="serif" style="font-size: 1.5rem; margin-bottom: 20px;">A Symphony of Flavors</h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px;">
+                        Experience a culinary journey led by our Executive Chef. We blend locally sourced organic
+                        ingredients with international techniques to create dishes that are both authentic and
+                        innovative.
+                        From traditional Maharashtrian thalis to exquisite Continental delicacies.
+                    </p>
+                    <button id="view-menu-btn" class="btn btn-primary">View Our Menu</button>
+                    <p style="margin-top: 15px; font-size: 0.9rem; color: var(--text-muted);">
+                        <i class="fas fa-file-pdf"></i> Available in PDF formatted view
+                    </p>
+                </div>
+
+                <!-- Chef's Specials -->
+                <div class="section-title">
+                    <span>Signature Dishes</span>
+                    <h2 class="text-gradient">Chef's Specials</h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+                    <!-- Special 1 -->
+                    <div class="special-card reveal">
+                        <div style="height: 250px; overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=800&auto=format&fit=crop"
+                                alt="Khandeshi Special"
+                                style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;">
+                        </div>
+                        <div style="padding: 30px;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 15px;">
+                                <h3 class="serif" style="font-size: 1.5rem; color: white;">The Royal Thali</h3>
+                                <span style="color: var(--primary); font-weight: 700; font-size: 1.2rem;">₹850</span>
+                            </div>
+                            <p style="color: var(--text-muted); margin-bottom: 20px;">
+                                An authentic platter featuring spicy Khandeshi mutton curry, bajra bhakri, and organic
+                                salads.
+                            </p>
+                            <span
+                                style="background: rgba(197, 160, 89, 0.2); color: var(--primary); padding: 5px 10px; font-size: 0.8rem; text-transform: uppercase; font-weight: 600;">Local
+                                Favorite</span>
+                        </div>
+                    </div>
+                    <!-- Special 2 -->
+                    <div class="special-card reveal">
+                        <div style="height: 250px; overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1546241072-48010ad2862c?q=80&w=800&auto=format&fit=crop"
+                                alt="Grilled Salmon"
+                                style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;">
+                        </div>
+                        <div style="padding: 30px;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 15px;">
+                                <h3 class="serif" style="font-size: 1.5rem; color: white;">Grilled Salmon</h3>
+                                <span style="color: var(--primary); font-weight: 700; font-size: 1.2rem;">₹1,200</span>
+                            </div>
+                            <p style="color: var(--text-muted); margin-bottom: 20px;">
+                                Imported Norwegian salmon grilled to perfection with lemon butter sauce and asparagus.
+                            </p>
+                            <span
+                                style="background: rgba(197, 160, 89, 0.2); color: var(--primary); padding: 5px 10px; font-size: 0.8rem; text-transform: uppercase; font-weight: 600;">Continental</span>
+                        </div>
+                    </div>
+                    <!-- Special 3 -->
+                    <div class="special-card reveal">
+                        <div style="height: 250px; overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=800&auto=format&fit=crop"
+                                alt="Saffron Dessert"
+                                style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;">
+                        </div>
+                        <div style="padding: 30px;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 15px;">
+                                <h3 class="serif" style="font-size: 1.5rem; color: white;">Saffron Delight</h3>
+                                <span style="color: var(--primary); font-weight: 700; font-size: 1.2rem;">₹450</span>
+                            </div>
+                            <p style="color: var(--text-muted); margin-bottom: 20px;">
+                                A rich creamy milk dessert infused with Kashmiri saffron and garnished with pistachios.
+                            </p>
+                            <span
+                                style="background: rgba(197, 160, 89, 0.2); color: var(--primary); padding: 5px 10px; font-size: 0.8rem; text-transform: uppercase; font-weight: 600;">Dessert</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Menu Modal -->
+    <div class="menu-modal" id="menu-modal">
+        <div class="menu-content">
+            <span class="menu-close" id="menu-close">&times;</span>
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 class="serif"
+                    style="font-size: 1.8rem; color: var(--primary); border-bottom: 2px solid var(--primary); display: inline-block; padding-bottom: 10px;">
+                    The Sargam Menu</h2>
+            </div>
+
+            <div class="menu-section">
+                <h3>Appetizers</h3>
+                <div class="menu-item">
+                    <div>
+                        <strong>Spicy Corn Fritters</strong>
+                        <p>Crispy sweet corn balls with spicy dip.</p>
+                    </div>
+                    <span class="menu-price">₹250</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <strong>Chicken Tikka</strong>
+                        <p>Clay oven roasted tender chicken cubes.</p>
+                    </div>
+                    <span class="menu-price">₹400</span>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h3>Main Course</h3>
+                <div class="menu-item">
+                    <div>
+                        <strong>Paneer Butter Masala</strong>
+                        <p>Cottage cheese in rich tomato gravy.</p>
+                    </div>
+                    <span class="menu-price">₹350</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <strong>Butter Chicken</strong>
+                        <p>Classic roasted chicken in butter gravy.</p>
+                    </div>
+                    <span class="menu-price">₹480</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <strong>Mutton Rogan Josh</strong>
+                        <p>Traditional Kashmiri lamb curry.</p>
+                    </div>
+                    <span class="menu-price">₹650</span>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h3>Desserts</h3>
+                <div class="menu-item">
+                    <div>
+                        <strong>Gulab Jamun</strong>
+                        <p>Deep fried milk dumplings in syrup.</p>
+                    </div>
+                    <span class="menu-price">₹150</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <strong>Chocolate Brownie</strong>
+                        <p>With vanilla ice cream.</p>
+                    </div>
+                    <span class="menu-price">₹200</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: white; font-size: 2rem;">SARGAM<span>.</span></a>
+                    <p style="margin-top: 30px; line-height: 2;">
+                        Experience the pinnacle of luxury at Hotel Sargam. Our commitment to excellence ensures every
+                        stay is a masterpiece of comfort and sophistication.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/hotelsargamdhule" target="_blank" title="Facebook"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/hotelsargamdhule" target="_blank" title="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/hotelsargam" target="_blank" title="X (Twitter)"><i
+                                class="fab fa-x-twitter"></i></a>
+                        <a href="https://linkedin.com/company/hotelsargamdhule" target="_blank" title="LinkedIn"><i
+                                class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">The Hotel</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="rooms.html">Suites & Rooms</a></li>
+                        <li><a href="dining.html">Fine Dining</a></li>
+                        <li><a href="experiences.html">Experiences</a></li>
+                        <li><a href="amenities.html">Amenities</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="virtual-tour.html">Virtual Tour</a></li>
+                        <li><a href="contact.html">Concierge</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links" style="padding-left: 0;">
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 15px;"></i>
+                            Dhule-Surat Highway, Dhule, Maharashtra
+                        </li>
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-phone-alt" style="color: var(--primary); margin-right: 15px;"></i>
+                            +91 98765 43210
+                        </li>
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-envelope" style="color: var(--primary); margin-right: 15px;"></i>
+                            stay@hotelsargam.com
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>The Journal</h4>
+                    <p style="margin-bottom: 25px;">Join our exclusive circle for latest updates and elite offers.</p>
+                    <form class="newsletter-form" style="display: flex; gap: 0;">
+                        <input type="email" name="email" placeholder="Your Email Address"
+                            style="padding: 15px; border: 1px solid var(--glass-border); background: var(--glass); color: white; outline: none; flex: 1;"
+                            required>
+                        <button type="submit" class="btn btn-primary" style="padding: 10px 20px; border-radius: 0;">
+                            Join
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-grid">
+                    <p>&copy; 2025 Hotel Sargam Dhule. All Rights Reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms & Conditions</a>
+                        <a href="#">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Explore Menu Overlay (Moved to Body for correct z-index/stacking) -->
+    <div id="explore-overlay" class="explore-overlay">
+        <button class="close-explore"><i class="fas fa-times"></i></button>
+        <div class="explore-content">
+            <h2 class="serif text-gradient">Discover Sargam</h2>
+            <ul class="explore-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li>
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 10px 0;">
+                </li>
+                <li><a href="rooms.html"><i class="fas fa-bed"></i> Rooms & Suites</a></li>
+                <li><a href="dining.html"><i class="fas fa-utensils"></i> Fine Dining</a></li>
+                <li><a href="experiences.html"><i class="fas fa-glass-cheers"></i> Experiences</a></li>
+                <li><a href="amenities.html"><i class="fas fa-spa"></i> Amenities</a></li>
+                <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="virtual-tour.html"><i class="fas fa-vr-cardboard"></i> Virtual Tour</a></li>
+            </ul>
+            <div class="explore-footer">
+                <p>Experience the essence of luxury in Dhule.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./src/features.js"></script>
+    <script type="module" src="./src/main.js?v=3.2"></script>
+    <script>
+        // Modal Logic
+        const modal = document.getElementById('menu-modal');
+        const btn = document.getElementById('view-menu-btn');
+        const span = document.getElementById('menu-close');
+
+        btn.onclick = function () {
+            modal.classList.add('active');
+        }
+
+        span.onclick = function () {
+            modal.classList.remove('active');
+        }
+
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+
+</html>

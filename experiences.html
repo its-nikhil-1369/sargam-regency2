@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiences - Hotel Sargam Dhule</title>
+    <meta name="description"
+        content="Discover local experiences, city tours, and adventures in Dhule with Hotel Sargam.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="./src/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c5a059">
+    <style>
+        .experience-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            background: var(--bg-alt);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .exp-img {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .exp-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .experience-card:hover .exp-img img {
+            transform: scale(1.1);
+        }
+
+        .exp-content {
+            padding: 30px;
+            position: relative;
+        }
+
+        .exp-tag {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: var(--primary);
+            color: var(--secondary);
+            padding: 8px 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .exp-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .exp-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 20px;
+        }
+
+        .exp-meta i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav style="display: flex; justify-content: space-between; align-items: center;">
+                <!-- 1. Logo Left -->
+                <a href="index.html" class="logo">SARGAM<span>.</span></a>
+
+                <!-- 2. Navigation Right -->
+                <div style="display: flex; align-items: center;">
+                    <ul class="nav-links" style="margin-right: 20px;">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li class="mobile-nav-only"><a href="rooms.html">Rooms & Suites</a></li>
+                        <li class="mobile-nav-only"><a href="dining.html">Fine Dining</a></li>
+                        <li class="mobile-nav-only"><a href="experiences.html" class="active">Experiences</a></li>
+                        <li class="mobile-nav-only"><a href="amenities.html">Amenities</a></li>
+                        <li class="mobile-nav-only"><a href="gallery.html">Gallery</a></li>
+                        <li class="mobile-nav-only"><a href="virtual-tour.html">Virtual Tour</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                    <div class="explore-menu-wrapper">
+                        <button id="explore-btn" class="btn btn-outline"
+                            style="padding: 10px 20px; font-size: 0.8rem; border-radius: 30px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-bars"></i> Explore
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Toggle (Standard) -->
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="section-padding"
+            style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1533240332313-0db49b459ad6?q=80&w=800&auto=format&fit=crop'); background-size: cover; background-position: center; height: 50vh; display: flex; align-items: center; justify-content: center; text-align: center;">
+            <div class="container">
+                <span
+                    style="color: var(--primary); letter-spacing: 5px; text-transform: uppercase; font-weight: 600;">Explore
+                    Dhule</span>
+                <h1 class="text-gradient" style="font-size: 4rem;">Curated Experiences</h1>
+            </div>
+        </section>
+
+        <!-- Intro -->
+        <section class="section-padding">
+            <div class="container">
+                <div style="text-align: center; max-width: 800px; margin: 0 auto 80px;">
+                    <p style="color: var(--text-muted); font-size: 1.2rem;">
+                        Hotel Sargam is more than just a place to stay. Let our concierge curate an itinerary that
+                        immerses you in the rich culture, history, and natural beauty of Dhule and its surroundings.
+                    </p>
+                </div>
+
+                <!-- City Tours -->
+                <div class="section-title" style="text-align: left;">
+                    <span>Discover History</span>
+                    <h2 class="text-gradient">City & Heritage Tours</h2>
+                </div>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; margin-bottom: 100px;">
+                    <!-- Tour 1 -->
+                    <div class="experience-card reveal">
+                        <div class="exp-img">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Songir_Fort.jpg/800px-Songir_Fort.jpg"
+                                alt="Songir Fort" onerror="this.src='./assets/hero.png'">
+                        </div>
+                        <div class="exp-content">
+                            <span class="exp-tag">Heritage</span>
+                            <h3 class="serif">Songir Fort Expedition</h3>
+                            <div class="exp-meta">
+                                <span><i class="fas fa-clock"></i> 4 Hours</span>
+                                <span><i class="fas fa-car-side"></i> Private Car</span>
+                            </div>
+                            <p style="color: var(--text-muted); margin-bottom: 25px;">
+                                Explore the historic Songir Fort, offering panoramic views of the region. Includes a
+                                guided walk through the ruins and sunset tea at the summit.
+                            </p>
+                            <a href="contact.html" class="btn btn-outline"
+                                style="width: 100%; justify-content: center;">Book Experience</a>
+                        </div>
+                    </div>
+                    <!-- Tour 2 -->
+                    <div class="experience-card reveal">
+                        <div class="exp-img">
+                            <img src="https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800&auto=format&fit=crop"
+                                alt="Temple Tour">
+                        </div>
+                        <div class="exp-content">
+                            <span class="exp-tag">Spiritual</span>
+                            <h3 class="serif">Temple Trail</h3>
+                            <div class="exp-meta">
+                                <span><i class="fas fa-clock"></i> 3 Hours</span>
+                                <span><i class="fas fa-walking"></i> Guided Walk</span>
+                            </div>
+                            <p style="color: var(--text-muted); margin-bottom: 25px;">
+                                Visit the ancient temples of Dhule, known for their architectural beauty and spiritual
+                                significance. Includes exclusive access to evening aarti.
+                            </p>
+                            <a href="contact.html" class="btn btn-outline"
+                                style="width: 100%; justify-content: center;">Book Experience</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Adventure & Nature -->
+                <div class="section-title" style="text-align: left;">
+                    <span>Nature & Adventure</span>
+                    <h2 class="text-gradient">Adventure Activities</h2>
+                </div>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; margin-bottom: 100px;">
+                    <!-- Adventure 1 -->
+                    <div class="experience-card reveal">
+                        <div class="exp-img">
+                            <img src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?q=80&w=800&auto=format&fit=crop"
+                                alt="Trekking">
+                        </div>
+                        <div class="exp-content">
+                            <span class="exp-tag">Adventure</span>
+                            <h3 class="serif">Laling Fort Trek</h3>
+                            <div class="exp-meta">
+                                <span><i class="fas fa-mountain"></i> Moderate</span>
+                                <span><i class="fas fa-sun"></i> Morning</span>
+                            </div>
+                            <p style="color: var(--text-muted); margin-bottom: 25px;">
+                                A thrilling morning trek to Laling Fort. Witness breathtaking sunrise views and enjoy a
+                                packed gourmet breakfast at the peak.
+                            </p>
+                            <a href="contact.html" class="btn btn-outline"
+                                style="width: 100%; justify-content: center;">Book Experience</a>
+                        </div>
+                    </div>
+                    <!-- Adventure 2 -->
+                    <div class="experience-card reveal">
+                        <div class="exp-img">
+                            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=800&auto=format&fit=crop"
+                                alt="Nakane Lake">
+                        </div>
+                        <div class="exp-content">
+                            <span class="exp-tag">Leisure</span>
+                            <h3 class="serif">Nakane Lake Picnic</h3>
+                            <div class="exp-meta">
+                                <span><i class="fas fa-water"></i> Relaxing</span>
+                                <span><i class="fas fa-utensils"></i> Lunch Included</span>
+                            </div>
+                            <p style="color: var(--text-muted); margin-bottom: 25px;">
+                                A serene afternoon by the Nakane Lake. We set up a private luxury picnic spot with
+                                butler service and boating options.
+                            </p>
+                            <a href="contact.html" class="btn btn-outline"
+                                style="width: 100%; justify-content: center;">Book Experience</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cultural Events -->
+                <div
+                    style="background: var(--bg-alt); padding: 60px; border-radius: 10px; border: 1px solid var(--primary); text-align: center;">
+                    <h2 class="serif" style="font-size: 1.5rem; margin-bottom: 20px;">Private Cultural Evenings</h2>
+                    <p style="max-width: 600px; margin: 0 auto 30px; color: var(--text-muted);">
+                        Experience traditional Maharashtrian folk dance and music performances arranged exclusively for
+                        you in our garden amphitheater.
+                    </p>
+                    <a href="contact.html" class="btn btn-primary">Inquire Now</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: white; font-size: 2rem;">SARGAM<span>.</span></a>
+                    <p style="margin-top: 30px; line-height: 2;">
+                        Experience the pinnacle of luxury at Hotel Sargam. Our commitment to excellence ensures every
+                        stay is a masterpiece of comfort and sophistication.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/hotelsargamdhule" target="_blank" title="Facebook"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/hotelsargamdhule" target="_blank" title="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/hotelsargam" target="_blank" title="X (Twitter)"><i
+                                class="fab fa-x-twitter"></i></a>
+                        <a href="https://linkedin.com/company/hotelsargamdhule" target="_blank" title="LinkedIn"><i
+                                class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">The Hotel</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="rooms.html">Suites & Rooms</a></li>
+                        <li><a href="dining.html">Fine Dining</a></li>
+                        <li><a href="experiences.html">Experiences</a></li>
+                        <li><a href="amenities.html">Amenities</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="virtual-tour.html">Virtual Tour</a></li>
+                        <li><a href="contact.html">Concierge</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links" style="padding-left: 0;">
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 15px;"></i>
+                            Dhule-Surat Highway, Dhule, Maharashtra
+                        </li>
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-phone-alt" style="color: var(--primary); margin-right: 15px;"></i>
+                            +91 98765 43210
+                        </li>
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-envelope" style="color: var(--primary); margin-right: 15px;"></i>
+                            stay@hotelsargam.com
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>The Journal</h4>
+                    <p style="margin-bottom: 25px;">Join our exclusive circle for latest updates and elite offers.</p>
+                    <form class="newsletter-form" style="display: flex; gap: 0;">
+                        <input type="email" name="email" placeholder="Your Email Address"
+                            style="padding: 15px; border: 1px solid var(--glass-border); background: var(--glass); color: white; outline: none; flex: 1;"
+                            required>
+                        <button type="submit" class="btn btn-primary" style="padding: 10px 20px; border-radius: 0;">
+                            Join
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-grid">
+                    <p>&copy; 2025 Hotel Sargam Dhule. All Rights Reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms & Conditions</a>
+                        <a href="#">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Explore Menu Overlay (Moved to Body for correct z-index/stacking) -->
+    <div id="explore-overlay" class="explore-overlay">
+        <button class="close-explore"><i class="fas fa-times"></i></button>
+        <div class="explore-content">
+            <h2 class="serif text-gradient">Discover Sargam</h2>
+            <ul class="explore-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li>
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 10px 0;">
+                </li>
+                <li><a href="rooms.html"><i class="fas fa-bed"></i> Rooms & Suites</a></li>
+                <li><a href="dining.html"><i class="fas fa-utensils"></i> Fine Dining</a></li>
+                <li><a href="experiences.html"><i class="fas fa-glass-cheers"></i> Experiences</a></li>
+                <li><a href="amenities.html"><i class="fas fa-spa"></i> Amenities</a></li>
+                <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="virtual-tour.html"><i class="fas fa-vr-cardboard"></i> Virtual Tour</a></li>
+            </ul>
+            <div class="explore-footer">
+                <p>Experience the essence of luxury in Dhule.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./src/features.js"></script>
+    <script type="module" src="./src/main.js?v=3.2"></script>
+</body>
+
+</html>

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Tour - Hotel Sargam Dhule</title>
+    <meta name="description"
+        content="Take a 360° virtual tour of Hotel Sargam Dhule. Explore our luxury rooms, amenities, and facilities from the comfort of your home.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="./src/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c5a059">
+    <style>
+        /* Virtual Tour Styles */
+        .tour-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+        }
+
+        .tour-viewer {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            cursor: grab;
+        }
+
+        .tour-viewer:active {
+            cursor: grabbing;
+        }
+
+        .tour-panorama {
+            width: 200%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.1s ease-out;
+        }
+
+        .tour-hotspot {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.7);
+            }
+
+            70% {
+                transform: scale(1.1);
+                box-shadow: 0 0 0 10px rgba(197, 160, 89, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(197, 160, 89, 0);
+            }
+        }
+
+        .tour-hotspot:hover {
+            transform: scale(1.2);
+            background: var(--primary-light);
+        }
+
+        .tour-hotspot-tooltip {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .tour-hotspot:hover .tour-hotspot-tooltip {
+            opacity: 1;
+        }
+
+        .tour-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            z-index: 20;
+        }
+
+        .tour-control-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .tour-control-btn:hover {
+            background: var(--primary-light);
+            transform: scale(1.1);
+        }
+
+        .tour-room-selector {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            z-index: 20;
+        }
+
+        .tour-room-btn {
+            display: block;
+            width: 100%;
+            padding: 10px 20px;
+            margin-bottom: 10px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .tour-room-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .tour-room-btn:hover,
+        .tour-room-btn.active {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+
+        .tour-info-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            color: white;
+            max-width: 300px;
+            z-index: 20;
+        }
+
+        .tour-info-panel h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .tour-info-panel p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .tour-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--primary);
+            font-size: 1.2rem;
+            z-index: 30;
+        }
+
+        .tour-mini-map {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 150px;
+            height: 100px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 20;
+        }
+
+        .tour-mini-map-indicator {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 2s infinite;
+        }
+
+        @media (max-width: 768px) {
+            .tour-container {
+                height: 400px;
+            }
+
+            .tour-room-selector {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+
+            .tour-info-panel {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-top: 20px;
+                max-width: 100%;
+            }
+
+            .tour-mini-map {
+                display: none;
+            }
+
+            .tour-controls {
+                bottom: 10px;
+                padding: 10px;
+                gap: 10px;
+            }
+
+            .tour-control-btn {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">SARGAM<span>.</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li class="mobile-nav-only"><a href="rooms.html">Rooms & Suites</a></li>
+                    <li class="mobile-nav-only"><a href="dining.html">Fine Dining</a></li>
+                    <li class="mobile-nav-only"><a href="experiences.html">Experiences</a></li>
+                    <li class="mobile-nav-only"><a href="amenities.html">Amenities</a></li>
+                    <li class="mobile-nav-only"><a href="gallery.html">Gallery</a></li>
+                    <li class="mobile-nav-only"><a href="virtual-tour.html" class="active">Virtual Tour</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Banner -->
+        <section class="section-padding"
+            style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('./assets/hero.png'); background-size: cover; background-position: center; color: white; text-align: center; height: 350px; display: flex; align-items: center; justify-content: center;">
+            <div class="container">
+                <h1 class="text-gradient" style="font-size: 4.5rem;">Virtual Tour</h1>
+                <p style="letter-spacing: 10px; text-transform: uppercase; color: var(--primary);">360° Experience</p>
+            </div>
+        </section>
+
+        <!-- Virtual Tour Section -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <span>Interactive Experience</span>
+                    <h2 class="text-gradient">Explore Our Hotel</h2>
+                    <p style="max-width: 600px; margin: 0 auto; color: var(--text-muted);">Click and drag to look
+                        around. Click on hotspots to learn more about our facilities.</p>
+                </div>
+
+                <div class="tour-container">
+                    <div class="tour-loading" id="tour-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading Tour...
+                    </div>
+
+                    <div class="tour-viewer" id="tour-viewer">
+                        <div class="tour-panorama" id="tour-panorama">
+                            <!-- Hotspots will be added dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="tour-room-selector">
+                        <button class="tour-room-btn active" data-room="lobby">Hotel Lobby</button>
+                        <button class="tour-room-btn" data-room="deluxe">Deluxe Room</button>
+                        <button class="tour-room-btn" data-room="presidential">Presidential Suite</button>
+                        <button class="tour-room-btn" data-room="restaurant">Restaurant</button>
+                        <button class="tour-room-btn" data-room="pool">Infinity Pool</button>
+                        <button class="tour-room-btn" data-room="spa">Luxury Spa</button>
+                    </div>
+
+                    <div class="tour-info-panel" id="tour-info-panel">
+                        <h3>Hotel Lobby</h3>
+                        <p>Welcome to our magnificent lobby featuring marble floors, crystal chandeliers, and 24/7
+                            concierge service.</p>
+                        <div style="display: flex; gap: 10px; font-size: 0.8rem;">
+                            <span><i class="fas fa-expand"></i> 2000 sqft</span>
+                            <span><i class="fas fa-clock"></i> 24/7 Access</span>
+                        </div>
+                    </div>
+
+                    <div class="tour-controls">
+                        <button class="tour-control-btn" id="tour-zoom-in">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="tour-control-btn" id="tour-zoom-out">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <button class="tour-control-btn" id="tour-fullscreen">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                        <button class="tour-control-btn" id="tour-auto-rotate">
+                            <i class="fas fa-sync"></i>
+                        </button>
+                    </div>
+
+                    <div class="tour-mini-map">
+                        <div class="tour-mini-map-indicator"></div>
+                    </div>
+                </div>
+
+                <!-- Tour Features -->
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 60px;">
+                    <div class="reveal" style="text-align: center;">
+                        <i class="fas fa-vr-cardboard"
+                            style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;"></i>
+                        <h3>360° Views</h3>
+                        <p style="color: var(--text-muted);">Experience every corner of our luxury hotel with immersive
+                            panoramic views.</p>
+                    </div>
+                    <div class="reveal" style="text-align: center;">
+                        <i class="fas fa-hand-pointer"
+                            style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;"></i>
+                        <h3>Interactive Hotspots</h3>
+                        <p style="color: var(--text-muted);">Click on highlighted areas to discover detailed information
+                            about our facilities.</p>
+                    </div>
+                    <div class="reveal" style="text-align: center;">
+                        <i class="fas fa-mobile-alt"
+                            style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;"></i>
+                        <h3>Mobile Friendly</h3>
+                        <p style="color: var(--text-muted);">Enjoy the virtual tour experience on any device, anywhere,
+                            anytime.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: white; font-size: 2rem;">SARGAM<span>.</span></a>
+                    <p style="margin-top: 30px; line-height: 2;">
+                        Experience the pinnacle of luxury at Hotel Sargam. Our commitment to excellence ensures every
+                        stay is a masterpiece of comfort and sophistication.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/hotelsargamdhule" target="_blank" title="Facebook"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/hotelsargamdhule" target="_blank" title="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/hotelsargam" target="_blank" title="X (Twitter)"><i
+                                class="fab fa-x-twitter"></i></a>
+                        <a href="https://linkedin.com/company/hotelsargamdhule" target="_blank" title="LinkedIn"><i
+                                class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">The Hotel</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="rooms.html">Suites & Rooms</a></li>
+                        <li><a href="dining.html">Fine Dining</a></li>
+                        <li><a href="experiences.html">Experiences</a></li>
+                        <li><a href="amenities.html">Amenities</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="virtual-tour.html">Virtual Tour</a></li>
+                        <li><a href="contact.html">Concierge</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links" style="padding-left: 0;">
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 15px;"></i>
+                            Dhule-Surat Highway, Dhule, Maharashtra
+                        </li>
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-phone-alt" style="color: var(--primary); margin-right: 15px;"></i>
+                            +91 98765 43210
+                        </li>
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-envelope" style="color: var(--primary); margin-right: 15px;"></i>
+                            stay@hotelsargam.com
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>The Journal</h4>
+                    <p style="margin-bottom: 25px;">Join our exclusive circle for latest updates and elite offers.</p>
+                    <form class="newsletter-form" style="display: flex; gap: 0;">
+                        <input type="email" name="email" placeholder="Your Email Address"
+                            style="padding: 15px; border: 1px solid var(--glass-border); background: var(--glass); color: white; outline: none; flex: 1;"
+                            required>
+                        <button type="submit" class="btn btn-primary" style="padding: 10px 20px; border-radius: 0;">
+                            Join
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-grid">
+                    <p>&copy; 2025 Hotel Sargam Dhule. All Rights Reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms & Conditions</a>
+                        <a href="#">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Explore Menu Overlay -->
+    <div id="explore-overlay" class="explore-overlay">
+        <button class="close-explore"><i class="fas fa-times"></i></button>
+        <div class="explore-content">
+            <h2 class="serif text-gradient">Discover Sargam</h2>
+            <ul class="explore-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li>
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 10px 0;">
+                </li>
+                <li><a href="rooms.html"><i class="fas fa-bed"></i> Rooms & Suites</a></li>
+                <li><a href="dining.html"><i class="fas fa-utensils"></i> Fine Dining</a></li>
+                <li><a href="experiences.html"><i class="fas fa-glass-cheers"></i> Experiences</a></li>
+                <li><a href="amenities.html"><i class="fas fa-spa"></i> Amenities</a></li>
+                <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="virtual-tour.html"><i class="fas fa-vr-cardboard"></i> Virtual Tour</a></li>
+            </ul>
+            <div class="explore-footer">
+                <p>Experience the essence of luxury in Dhule.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+    <script>
+        // Virtual Tour Functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const tourViewer = document.getElementById('tour-viewer');
+            const tourPanorama = document.getElementById('tour-panorama');
+            const tourLoading = document.getElementById('tour-loading');
+            const tourInfoPanel = document.getElementById('tour-info-panel');
+            const roomBtns = document.querySelectorAll('.tour-room-btn');
+            const controlBtns = {
+                zoomIn: document.getElementById('tour-zoom-in'),
+                zoomOut: document.getElementById('tour-zoom-out'),
+                fullscreen: document.getElementById('tour-fullscreen'),
+                autoRotate: document.getElementById('tour-auto-rotate')
+            };
+
+            // Tour Data
+            const tourData = {
+                lobby: {
+                    image: './assets/hero.png',
+                    title: 'Hotel Lobby',
+                    description: 'Welcome to our magnificent lobby featuring marble floors, crystal chandeliers, and 24/7 concierge service.',
+                    features: ['2000 sqft', '24/7 Access'],
+                    hotspots: [
+                        { x: 25, y: 40, icon: 'fa-receptionist', tooltip: 'Front Desk' },
+                        { x: 70, y: 30, icon: 'fa-couch', tooltip: 'Lounge Area' },
+                        { x: 45, y: 60, icon: 'fa-elevator', tooltip: 'Elevators' }
+                    ]
+                },
+                deluxe: {
+                    image: './assets/room.png',
+                    title: 'Deluxe Executive Room',
+                    description: 'Elegant space designed for comfort with city views, premium bedding, and marble ensuite bathroom.',
+                    features: ['450 sqft', 'King Bed', 'City View'],
+                    hotspots: [
+                        { x: 30, y: 35, icon: 'fa-bed', tooltip: 'Luxury Bedding' },
+                        { x: 60, y: 45, icon: 'fa-bath', tooltip: 'Marble Bathroom' },
+                        { x: 80, y: 25, icon: 'fa-tv', tooltip: 'Smart TV' },
+                        { x: 50, y: 70, icon: 'fa-wifi', tooltip: 'High-Speed WiFi' }
+                    ]
+                },
+                presidential: {
+                    image: './assets/hero.png',
+                    title: 'Presidential Suite',
+                    description: 'The pinnacle of luxury with separate living area, private terrace, and 24/7 butler service.',
+                    features: ['800 sqft', 'Butler Service', 'Private Terrace'],
+                    hotspots: [
+                        { x: 25, y: 30, icon: 'fa-couch', tooltip: 'Living Area' },
+                        { x: 70, y: 35, icon: 'fa-bed', tooltip: 'Master Bedroom' },
+                        { x: 45, y: 65, icon: 'fa-hot-tub', tooltip: 'Jacuzzi' },
+                        { x: 85, y: 55, icon: 'fa-wine-glass', tooltip: 'Mini Bar' }
+                    ]
+                },
+                restaurant: {
+                    image: './assets/restaurant.png',
+                    title: 'Fine Dining Restaurant',
+                    description: 'Exquisite culinary experience with world-renowned chefs and sophisticated ambiance.',
+                    features: ['120 Seats', 'Live Kitchen', 'Wine Cellar'],
+                    hotspots: [
+                        { x: 40, y: 50, icon: 'fa-utensils', tooltip: 'Dining Area' },
+                        { x: 65, y: 40, icon: 'fa-chef-hat', tooltip: 'Open Kitchen' },
+                        { x: 25, y: 35, icon: 'fa-wine-bottle', tooltip: 'Wine Selection' }
+                    ]
+                },
+                pool: {
+                    image: './assets/pool_night.png',
+                    title: 'Infinity Pool',
+                    description: 'Rooftop temperature-controlled pool with breathtaking city views and poolside bar.',
+                    features: ['Rooftop', 'Heated', 'City View'],
+                    hotspots: [
+                        { x: 50, y: 40, icon: 'fa-swimmer', tooltip: 'Main Pool' },
+                        { x: 75, y: 60, icon: 'fa-cocktail', tooltip: 'Pool Bar' },
+                        { x: 30, y: 25, icon: 'fa-sun', tooltip: 'Sun Deck' }
+                    ]
+                },
+                spa: {
+                    image: './assets/spa.png',
+                    title: 'Luxury Spa',
+                    description: 'Wellness sanctuary offering premium treatments, massage therapy, and relaxation experiences.',
+                    features: ['6 Treatment Rooms', 'Sauna', 'Steam Room'],
+                    hotspots: [
+                        { x: 35, y: 45, icon: 'fa-spa', tooltip: 'Treatment Room' },
+                        { x: 60, y: 35, icon: 'fa-hot-tub', tooltip: 'Jacuzzi' },
+                        { x: 45, y: 65, icon: 'fa-sauna', tooltip: 'Sauna Room' }
+                    ]
+                }
+            };
+
+            let currentRoom = 'lobby';
+            let isDragging = false;
+            let startX = 0;
+            let currentX = 0;
+            let zoomLevel = 1;
+            let autoRotateInterval = null;
+
+            // Initialize tour
+            function loadRoom(roomId) {
+                const room = tourData[roomId];
+                if (!room) return;
+
+                tourLoading.style.display = 'block';
+
+                setTimeout(() => {
+                    tourPanorama.style.backgroundImage = `url('${room.image}')`;
+                    tourPanorama.style.transform = `translateX(0) scale(${zoomLevel})`;
+                    currentX = 0;
+
+                    // Update info panel
+                    tourInfoPanel.innerHTML = `
+                        <h3>${room.title}</h3>
+                        <p>${room.description}</p>
+                        <div style="display: flex; gap: 10px; font-size: 0.8rem;">
+                            ${room.features.map(feature => `<span><i class="fas fa-check-circle"></i> ${feature}</span>`).join('')}
+                        </div>
+                    `;
+
+                    // Add hotspots
+                    tourPanorama.innerHTML = '';
+                    room.hotspots.forEach(hotspot => {
+                        const hotspotEl = document.createElement('div');
+                        hotspotEl.className = 'tour-hotspot';
+                        hotspotEl.style.left = hotspot.x + '%';
+                        hotspotEl.style.top = hotspot.y + '%';
+                        hotspotEl.innerHTML = `
+                            <i class="fas ${hotspot.icon}"></i>
+                            <div class="tour-hotspot-tooltip">${hotspot.tooltip}</div>
+                        `;
+                        tourPanorama.appendChild(hotspotEl);
+                    });
+
+                    tourLoading.style.display = 'none';
+                }, 500);
+            }
+
+            // Room selection
+            roomBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    roomBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentRoom = btn.getAttribute('data-room');
+                    loadRoom(currentRoom);
+                });
+            });
+
+            // Panorama dragging
+            tourViewer.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                startX = e.clientX - currentX;
+                tourViewer.style.cursor = 'grabbing';
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+
+                e.preventDefault();
+                currentX = e.clientX - startX;
+
+                // Limit panning
+                const maxX = (tourPanorama.offsetWidth - tourViewer.offsetWidth) * zoomLevel / 2;
+                currentX = Math.max(-maxX, Math.min(maxX, currentX));
+
+                tourPanorama.style.transform = `translateX(${currentX}px) scale(${zoomLevel})`;
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+                tourViewer.style.cursor = 'grab';
+            });
+
+            // Touch support for mobile
+            let touchStartX = 0;
+            tourViewer.addEventListener('touchstart', (e) => {
+                touchStartX = e.touches[0].clientX - currentX;
+            });
+
+            tourViewer.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                currentX = e.touches[0].clientX - touchStartX;
+
+                const maxX = (tourPanorama.offsetWidth - tourViewer.offsetWidth) * zoomLevel / 2;
+                currentX = Math.max(-maxX, Math.min(maxX, currentX));
+
+                tourPanorama.style.transform = `translateX(${currentX}px) scale(${zoomLevel})`;
+            });
+
+            // Control buttons
+            controlBtns.zoomIn.addEventListener('click', () => {
+                zoomLevel = Math.min(2, zoomLevel + 0.2);
+                tourPanorama.style.transform = `translateX(${currentX}px) scale(${zoomLevel})`;
+            });
+
+            controlBtns.zoomOut.addEventListener('click', () => {
+                zoomLevel = Math.max(0.5, zoomLevel - 0.2);
+                tourPanorama.style.transform = `translateX(${currentX}px) scale(${zoomLevel})`;
+            });
+
+            controlBtns.fullscreen.addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    tourViewer.requestFullscreen();
+                } else {
+                    document.exitFullscreen();
+                }
+            });
+
+            controlBtns.autoRotate.addEventListener('click', () => {
+                if (autoRotateInterval) {
+                    clearInterval(autoRotateInterval);
+                    autoRotateInterval = null;
+                    controlBtns.autoRotate.style.background = 'var(--primary)';
+                } else {
+                    autoRotateInterval = setInterval(() => {
+                        currentX -= 2;
+                        if (currentX < -(tourPanorama.offsetWidth - tourViewer.offsetWidth) / 2) {
+                            currentX = 0;
+                        }
+                        tourPanorama.style.transform = `translateX(${currentX}px) scale(${zoomLevel})`;
+                    }, 50);
+                    controlBtns.autoRotate.style.background = 'var(--secondary)';
+                }
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                switch (e.key) {
+                    case 'ArrowLeft':
+                        currentX = Math.max(-((tourPanorama.offsetWidth - tourViewer.offsetWidth) * zoomLevel / 2), currentX - 50);
+                        break;
+                    case 'ArrowRight':
+                        currentX = Math.min((tourPanorama.offsetWidth - tourViewer.offsetWidth) * zoomLevel / 2, currentX + 50);
+                        break;
+                    case '+':
+                    case '=':
+                        zoomLevel = Math.min(2, zoomLevel + 0.2);
+                        break;
+                    case '-':
+                    case '_':
+                        zoomLevel = Math.max(0.5, zoomLevel - 0.2);
+                        break;
+                }
+                tourPanorama.style.transform = `translateX(${currentX}px) scale(${zoomLevel})`;
+            });
+
+            // Load initial room
+            loadRoom(currentRoom);
+        });
+    </script>
+</body>
+
+</html>

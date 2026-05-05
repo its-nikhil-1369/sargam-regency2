@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amenities - Hotel Sargam Dhule</title>
+    <meta name="description" content="Discover the premium amenities at Hotel Sargam Dhule.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="./src/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c5a059">
+</head>
+
+<body>
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav style="display: flex; justify-content: space-between; align-items: center;">
+                <!-- 1. Logo Left -->
+                <a href="index.html" class="logo">SARGAM<span>.</span></a>
+
+                <!-- 2. Navigation Right -->
+                <div style="display: flex; align-items: center;">
+                    <ul class="nav-links" style="margin-right: 20px;">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li class="mobile-nav-only"><a href="rooms.html">Rooms & Suites</a></li>
+                        <li class="mobile-nav-only"><a href="dining.html">Fine Dining</a></li>
+                        <li class="mobile-nav-only"><a href="experiences.html">Experiences</a></li>
+                        <li class="mobile-nav-only"><a href="amenities.html" class="active">Amenities</a></li>
+                        <li class="mobile-nav-only"><a href="gallery.html">Gallery</a></li>
+                        <li class="mobile-nav-only"><a href="virtual-tour.html">Virtual Tour</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                    <div class="explore-menu-wrapper">
+                        <button id="explore-btn" class="btn btn-outline"
+                            style="padding: 10px 20px; font-size: 0.8rem; border-radius: 30px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-bars"></i> Explore
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Toggle (Standard) -->
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Banner -->
+        <section class="section-padding"
+            style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('./assets/restaurant.png'); background-size: cover; background-position: center; color: white; text-align: center; height: 350px; display: flex; align-items: center; justify-content: center;">
+            <div class="container">
+                <h1 class="text-gradient" style="font-size: 4.5rem;">Our World</h1>
+                <p style="letter-spacing: 12px; text-transform: uppercase; color: var(--primary);">BEYOND HOSPITALITY
+                </p>
+            </div>
+        </section>
+
+        <!-- Amenities Section -->
+        <section id="amenities" class="section-padding">
+            <div class="container">
+                <div class="amenities-grid">
+                    <div class="amenity-item reveal active">
+                        <div style="margin-bottom: 20px; overflow: hidden; border-radius: 5px; height: 200px;">
+                            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945"
+                                alt="High-Speed Wi-Fi" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <i class="fas fa-wifi"></i>
+                        <h4>Free High-Speed Wi-Fi</h4>
+                        <p>Stay connected with our ultra-fast 1Gbps fiber-optic internet across the property. Whether
+                            you're in your suite or the lobby, you'll experience seamless connectivity for work or
+                            entertainment.</p>
+                    </div>
+                    <div class="amenity-item reveal active">
+                        <div style="margin-bottom: 20px; overflow: hidden; border-radius: 5px; height: 200px;">
+                            <img src="./assets/pool_night.png" alt="Infinity Pool"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <i class="fas fa-swimming-pool"></i>
+                        <h4>Infinity Pool</h4>
+                        <p>Our temperature-controlled rooftop infinity pool offers a panoramic view of the Dhule
+                            skyline. Perfect for a morning swim or a relaxing evening dip under the stars.</p>
+                    </div>
+                    <div class="amenity-item reveal active">
+                        <div style="margin-bottom: 20px; overflow: hidden; border-radius: 5px; height: 200px;">
+                            <img src="./assets/restaurant.png" alt="Multi-Cuisine Dining"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <i class="fas fa-utensils"></i>
+                        <h4>Multi-Cuisine Dining</h4>
+                        <p>Experience a culinary journey at our signature restaurant. Our Michelin-star inspired chefs
+                            prepare everything from local Maharashtrian delicacies to international gourmet dishes.</p>
+                    </div>
+                    <div class="amenity-item reveal active">
+                        <div style="margin-bottom: 20px; overflow: hidden; border-radius: 5px; height: 200px;">
+                            <img src="./assets/spa.png" alt="Luxury Spa"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <i class="fas fa-spa"></i>
+                        <h4>The Royal Spa</h4>
+                        <p>Escape the city's hustle at our luxury spa. We offer a full range of treatments including
+                            Swedish massages, Ayurvedic therapies, and revitalizing skin treatments performed by
+                            experts.</p>
+                    </div>
+                    <div class="amenity-item reveal active">
+                        <div style="margin-bottom: 20px; overflow: hidden; border-radius: 5px; height: 200px;">
+                            <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f" alt="Fitness Center"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <i class="fas fa-dumbbell"></i>
+                        <h4>Fitness Center</h4>
+                        <p>Fully equipped modern gym with the latest machines for your daily cardio and strength
+                            routines.</p>
+                    </div>
+                    <div class="amenity-item reveal active">
+                        <div style="margin-bottom: 20px; overflow: hidden; border-radius: 5px; height: 200px;">
+                            <img src="https://images.unsplash.com/photo-1506015391300-4802dc74de2e" alt="Valet Parking"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <i class="fas fa-parking"></i>
+                        <h4>Valet Parking</h4>
+                        <p>Hassle-free secure parking with 24/7 valet service and electric vehicle charging stations.
+                        </p>
+                    </div>
+                    <div class="amenity-item reveal active">
+                        <div style="margin-bottom: 20px; overflow: hidden; border-radius: 5px; height: 200px;">
+                            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24" alt="Coffee Lounge"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <i class="fas fa-coffee"></i>
+                        <h4>24/7 Coffee Lounge</h4>
+                        <p>A cozy spot for business meetings or casual chats with premium coffee and light snacks.</p>
+                    </div>
+                    <div class="amenity-item reveal active">
+                        <div style="margin-bottom: 20px; overflow: hidden; border-radius: 5px; height: 200px;">
+                            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957" alt="Airport Shuttle"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <i class="fas fa-shuttle-van"></i>
+                        <h4>Airport Shuttle</h4>
+                        <p>Complimentary airport and railway station transfers for our premium suite guests.</p>
+                    </div>
+                    <div class="amenity-item reveal active">
+                        <div style="margin-bottom: 20px; overflow: hidden; border-radius: 5px; height: 200px;">
+                            <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&q=80&w=800"
+                                alt="24/7 Concierge" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <i class="fas fa-concierge-bell"></i>
+                        <h4>24/7 Concierge</h4>
+                        <p>Our dedicated team is always ready to assist you with travel plans, bookings, and local
+                            recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: white; font-size: 2rem;">SARGAM<span>.</span></a>
+                    <p style="margin-top: 30px; line-height: 2;">
+                        Experience the pinnacle of luxury at Hotel Sargam. Our commitment to excellence ensures every
+                        stay is a masterpiece of comfort and sophistication.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/hotelsargamdhule" target="_blank" title="Facebook"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/hotelsargamdhule" target="_blank" title="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/hotelsargam" target="_blank" title="X (Twitter)"><i
+                                class="fab fa-x-twitter"></i></a>
+                        <a href="https://linkedin.com/company/hotelsargamdhule" target="_blank" title="LinkedIn"><i
+                                class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">The Hotel</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="rooms.html">Suites & Rooms</a></li>
+                        <li><a href="dining.html">Fine Dining</a></li>
+                        <li><a href="experiences.html">Experiences</a></li>
+                        <li><a href="amenities.html">Amenities</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="virtual-tour.html">Virtual Tour</a></li>
+                        <li><a href="contact.html">Concierge</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links" style="padding-left: 0;">
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 15px;"></i>
+                            Dhule-Surat Highway, Dhule, Maharashtra
+                        </li>
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-phone-alt" style="color: var(--primary); margin-right: 15px;"></i>
+                            +91 98765 43210
+                        </li>
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-envelope" style="color: var(--primary); margin-right: 15px;"></i>
+                            stay@hotelsargam.com
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>The Journal</h4>
+                    <p style="margin-bottom: 25px;">Join our exclusive circle for latest updates and elite offers.</p>
+                    <form class="newsletter-form" style="display: flex; gap: 0;">
+                        <input type="email" name="email" placeholder="Your Email Address"
+                            style="padding: 15px; border: 1px solid var(--glass-border); background: var(--glass); color: white; outline: none; flex: 1;"
+                            required>
+                        <button type="submit" class="btn btn-primary" style="padding: 10px 20px; border-radius: 0;">
+                            Join
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-grid">
+                    <p>&copy; 2025 Hotel Sargam Dhule. All Rights Reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms & Conditions</a>
+                        <a href="#">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Explore Menu Overlay (Moved to Body for correct z-index/stacking) -->
+    <div id="explore-overlay" class="explore-overlay">
+        <button class="close-explore"><i class="fas fa-times"></i></button>
+        <div class="explore-content">
+            <h2 class="serif text-gradient">Discover Sargam</h2>
+            <ul class="explore-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li>
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 10px 0;">
+                </li>
+                <li><a href="rooms.html"><i class="fas fa-bed"></i> Rooms & Suites</a></li>
+                <li><a href="dining.html"><i class="fas fa-utensils"></i> Fine Dining</a></li>
+                <li><a href="experiences.html"><i class="fas fa-glass-cheers"></i> Experiences</a></li>
+                <li><a href="amenities.html"><i class="fas fa-spa"></i> Amenities</a></li>
+                <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="virtual-tour.html"><i class="fas fa-vr-cardboard"></i> Virtual Tour</a></li>
+            </ul>
+            <div class="explore-footer">
+                <p>Experience the essence of luxury in Dhule.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./src/features.js"></script>
+    <script type="module" src="./src/main.js?v=3.2"></script>
+</body>
+
+</html>

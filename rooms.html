@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms & Suites - Hotel Sargam Dhule</title>
+    <meta name="description" content="Explore our luxury rooms and suites at Hotel Sargam Dhule.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <!-- Flatpickr for Advanced Calendar -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="./src/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c5a059">
+</head>
+
+<body>
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav style="display: flex; justify-content: space-between; align-items: center;">
+                <!-- 1. Logo Left -->
+                <a href="index.html" class="logo">SARGAM<span>.</span></a>
+
+                <!-- 2. Navigation Right -->
+                <div style="display: flex; align-items: center;">
+                    <ul class="nav-links" style="margin-right: 20px;">
+                        <li class="mobile-nav-only">
+                            <div class="menu-mobile-header">
+                                <a href="index.html" class="logo">SARGAM<span>.</span></a>
+                                <h2 class="menu-mobile-title">Discover Sargam</h2>
+                            </div>
+                        </li>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                        <li class="mobile-nav-only"><a href="rooms.html" class="active"><i class="fas fa-bed"></i> Rooms
+                                & Suites</a></li>
+                        <li class="mobile-nav-only"><a href="dining.html"><i class="fas fa-utensils"></i> Fine
+                                Dining</a></li>
+                        <li class="mobile-nav-only"><a href="experiences.html"><i class="fas fa-glass-cheers"></i>
+                                Experiences</a></li>
+                        <li class="mobile-nav-only"><a href="amenities.html"><i class="fas fa-spa"></i> Amenities</a>
+                        </li>
+                        <li class="mobile-nav-only"><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a>
+                        </li>
+                        <li class="mobile-nav-only"><a href="virtual-tour.html"><i class="fas fa-vr-cardboard"></i>
+                                Virtual Tour</a></li>
+                    </ul>
+                    <div class="explore-menu-wrapper">
+                        <button id="explore-btn" class="btn btn-outline"
+                            style="padding: 10px 20px; font-size: 0.8rem; border-radius: 30px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-bars"></i> Explore
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Toggle (Standard) -->
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Banner -->
+        <section class="section-padding"
+            style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('./assets/room.png'); background-size: cover; background-position: center; color: white; text-align: center; height: 350px; display: flex; align-items: center; justify-content: center;">
+            <div class="container">
+                <h1 class="text-gradient" style="font-size: 4.5rem;">Our Suites</h1>
+                <p style="letter-spacing: 10px; text-transform: uppercase; color: var(--primary);">Unmatched Comfort &
+                    Opulence</p>
+            </div>
+        </section>
+
+        <!-- Advanced Booking Bar -->
+        <div class="container" style="margin-top: -80px; position: relative; z-index: 1000;">
+            <div class="booking-bar-wrapper">
+                <form class="advanced-booking-bar">
+                    <!-- Destination Field -->
+                    <div class="booking-item location-item">
+                        <label>Where do you want to travel?</label>
+                        <div class="input-container">
+                            <input type="text" id="destination" placeholder="Destination, hotel name"
+                                autocomplete="off">
+                        </div>
+                        <div class="location-popover" id="location-popover">
+                            <div class="location-list">
+                                <div class="location-option" data-value="Hotel Sargam Dhule, Maharashtra">
+                                    <i class="fas fa-hotel"></i>
+                                    <div><strong>Hotel Sargam Dhule</strong>, Maharashtra</div>
+                                </div>
+                                <div class="location-option" data-value="Mumbai, Maharashtra, India">
+                                    <i class="fas fa-location-dot"></i>
+                                    <div><strong>Mumbai</strong>, Maharashtra, India</div>
+                                </div>
+                                <div class="location-option" data-value="Delhi, India">
+                                    <i class="fas fa-location-dot"></i>
+                                    <div><strong>Delhi</strong>, National Capital Territory, India</div>
+                                </div>
+                                <div class="location-option" data-value="Pune, Maharashtra, India">
+                                    <i class="fas fa-location-dot"></i>
+                                    <div><strong>Pune</strong>, Maharashtra, India</div>
+                                </div>
+                                <div class="location-option" data-value="Nashik, Maharashtra, India">
+                                    <i class="fas fa-location-dot"></i>
+                                    <div><strong>Nashik</strong>, Maharashtra, India</div>
+                                </div>
+                                <div class="location-option" data-value="Goa, India">
+                                    <i class="fas fa-umbrella-beach"></i>
+                                    <div><strong>Goa</strong>, India</div>
+                                </div>
+                                <div class="location-option" data-value="Bangalore, Karnataka, India">
+                                    <i class="fas fa-location-dot"></i>
+                                    <div><strong>Bangalore</strong>, Karnataka, India</div>
+                                </div>
+                                <div class="location-option" data-value="Hyderabad, Telangana, India">
+                                    <i class="fas fa-location-dot"></i>
+                                    <div><strong>Hyderabad</strong>, Telangana, India</div>
+                                </div>
+                                <div class="location-option" data-value="Jaipur, Rajasthan, India">
+                                    <i class="fas fa-archway"></i>
+                                    <div><strong>Jaipur</strong>, Rajasthan, India</div>
+                                </div>
+                                <div class="location-option" data-value="Ahmedabad, Gujarat, India">
+                                    <i class="fas fa-location-dot"></i>
+                                    <div><strong>Ahmedabad</strong>, Gujarat, India</div>
+                                </div>
+                                <div class="location-option" data-value="Chennai, Tamil Nadu, India">
+                                    <i class="fas fa-location-dot"></i>
+                                    <div><strong>Chennai</strong>, Tamil Nadu, India</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Date Field -->
+                    <div class="booking-item date-item">
+                        <label>When do you arrive?</label>
+                        <div class="input-container date-input-field" id="date-range-picker">
+                            <i class="far fa-calendar-alt"></i>
+                            <span id="date-display">Select Dates</span>
+                            <input type="hidden" id="check-in-date">
+                            <input type="hidden" id="check-out-date">
+                        </div>
+                    </div>
+
+                    <!-- Guests Field -->
+                    <div class="booking-item guest-item" id="guest-trigger">
+                        <label>Rooms & Guests</label>
+                        <div class="input-container">
+                            <span id="guest-display">1 Room(s) - 2 Guest(s)</span>
+                        </div>
+                        <div class="guest-popover" id="guest-popover">
+                            <div id="rooms-container">
+                                <div class="room-entry" data-room="1">
+                                    <h5 class="room-title">ROOM 1</h5>
+                                    <div class="guest-selector">
+                                        <div class="selector-label"><strong>Adult(s)</strong></div>
+                                        <div class="counter-control">
+                                            <button type="button" class="count-btn minus" data-type="adults">-</button>
+                                            <span class="count-val adults-count">2</span>
+                                            <button type="button" class="count-btn plus" data-type="adults">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="guest-selector">
+                                        <div class="selector-label"><strong>Child(ren)</strong></div>
+                                        <div class="counter-control">
+                                            <button type="button" class="count-btn minus"
+                                                data-type="children">-</button>
+                                            <span class="count-val children-count">0</span>
+                                            <button type="button" class="count-btn plus" data-type="children">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="add-room-link" id="add-room-btn"><i class="fas fa-plus"></i>
+                                Add a room</button>
+                            <div class="guest-popover-footer">
+                                <button type="button" class="btn btn-primary btn-sm"
+                                    id="close-guest-popover">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="booking-search-btn">Search</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Rooms Filter -->
+        <section class="section-padding" style="padding-bottom: 0;">
+            <div class="container">
+                <div class="room-filters"
+                    style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 40px;">
+                    <button class="filter-btn active" data-filter="all">All Rooms</button>
+                    <button class="filter-btn" data-filter="standard">Normal Rooms</button>
+                    <button class="filter-btn" data-filter="luxury">Luxury Rooms</button>
+                    <button class="filter-btn" data-filter="business">Business Class</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rooms Grid -->
+        <section id="rooms" class="section-padding" style="padding-top: 20px;">
+            <div class="container">
+                <div class="rooms-grid">
+                    <!-- Room 1 -->
+                    <div class="room-card reveal active" data-category="luxury">
+                        <div class="room-img">
+                            <img src="./assets/room.png" alt="Deluxe Room">
+                            <div
+                                style="position: absolute; top: 15px; left: 15px; background: var(--primary); color: white; padding: 5px 15px; font-size: 0.8rem; font-weight: 600;">
+                                POPULAR</div>
+                            <div class="room-details-widget">
+                                <h4>Room Specifications</h4>
+                                <ul>
+                                    <li><span>Room Size:</span> <span>450 SQFT</span></li>
+                                    <li><span>Bed Type:</span> <span>King Size</span></li>
+                                    <li><span>Occupancy:</span> <span>2 Adults</span></li>
+                                    <li><span>View:</span> <span>City View</span></li>
+                                    <li><span>Amenities:</span> <span>Wi-Fi, AC, Minibar</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="room-info">
+                            <div
+                                style="display: flex; gap: 10px; margin-bottom: 10px; color: var(--primary); font-size: 0.8rem;">
+                                <span><i class="fas fa-bed"></i> King Bed</span>
+                                <span><i class="fas fa-expand"></i> 450 sqft</span>
+                                <span><i class="fas fa-wifi"></i> Free Wi-Fi</span>
+                            </div>
+                            <h3>Deluxe Executive Room</h3>
+                            <p>An elegant space designed for comfort. Enjoy city views from your private balcony,
+                                premium bedding, and a marble ensuite bathroom with luxury toiletries.</p>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-border); padding-top: 20px; margin-top: 20px;">
+                                <span class="room-price">₹4,500 <small
+                                        style="font-size: 0.7rem; color: var(--text-muted);">/ night</small></span>
+                                <div style="display: flex; gap: 10px;">
+                                    <a href="room-deluxe.html" class="btn btn-outline"
+                                        style="padding: 10px 15px; font-size: 0.75rem;">View Details</a>
+                                    <a href="contact.html" class="btn btn-primary"
+                                        style="padding: 10px 15px; font-size: 0.75rem;">Book Now</a>
+                                </div>
+                            </div>
+                            <div style="margin-top: 15px; display: flex; align-items: center; gap: 8px;">
+                                <input type="checkbox" id="compare1"
+                                    style="accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer;">
+                                <label for="compare1"
+                                    style="color: var(--text-muted); font-size: 0.85rem; cursor: pointer;">Compare</label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Room 2 -->
+                    <div class="room-card reveal active" data-category="luxury">
+                        <div class="room-img">
+                            <img src="./assets/hero.png" alt="Luxury Suite" style="filter: brightness(0.8);">
+                            <div
+                                style="position: absolute; top: 15px; left: 15px; background: var(--secondary); color: white; padding: 5px 15px; font-size: 0.8rem; font-weight: 600;">
+                                PREMIUM</div>
+                            <div class="room-details-widget">
+                                <h4>Room Specifications</h4>
+                                <ul>
+                                    <li><span>Room Size:</span> <span>800 SQFT</span></li>
+                                    <li><span>Bed Type:</span> <span>King + Sofa</span></li>
+                                    <li><span>Occupancy:</span> <span>3 Adults</span></li>
+                                    <li><span>View:</span> <span>Panoramic View</span></li>
+                                    <li><span>Amenities:</span> <span>Butler, Jacuzzi</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="room-info">
+                            <div
+                                style="display: flex; gap: 10px; margin-bottom: 10px; color: var(--primary); font-size: 0.8rem;">
+                                <span><i class="fas fa-bed"></i> King Bed + Sofa</span>
+                                <span><i class="fas fa-expand"></i> 800 sqft</span>
+                                <span><i class="fas fa-coffee"></i> Coffee Maker</span>
+                            </div>
+                            <h3>Presidential Suite</h3>
+                            <p>The pinnacle of luxury. Separate living area, private terrace with infinity views, and
+                                24/7 dedicated butler service to cater to your every need.</p>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-border); padding-top: 20px; margin-top: 20px;">
+                                <span class="room-price">₹8,900 <small
+                                        style="font-size: 0.7rem; color: var(--text-muted);">/ night</small></span>
+                                <div style="display: flex; gap: 10px;">
+                                    <a href="room-deluxe.html" class="btn btn-outline"
+                                        style="padding: 10px 15px; font-size: 0.75rem;">View Details</a>
+                                    <a href="booking.html?room=deluxe" class="btn btn-primary"
+                                        style="padding: 10px 15px; font-size: 0.75rem;">Book Now</a>
+                                </div>
+                            </div>
+                            <div style="margin-top: 15px; display: flex; align-items: center; gap: 8px;">
+                                <input type="checkbox" id="compare2"
+                                    style="accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer;">
+                                <label for="compare2"
+                                    style="color: var(--text-muted); font-size: 0.85rem; cursor: pointer;">Compare</label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Room 3 -->
+                    <div class="room-card reveal active" data-category="standard">
+                        <div class="room-img">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop"
+                                alt="Family Suite" style="filter: brightness(0.9);">
+                            <div class="room-details-widget">
+                                <h4>Room Specifications</h4>
+                                <ul>
+                                    <li><span>Room Size:</span> <span>650 SQFT</span></li>
+                                    <li><span>Bed Type:</span> <span>2 Queen Beds</span></li>
+                                    <li><span>Occupancy:</span> <span>4 Adults</span></li>
+                                    <li><span>View:</span> <span>Garden View</span></li>
+                                    <li><span>Amenities:</span> <span>Family Kit</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="room-info">
+                            <div
+                                style="display: flex; gap: 10px; margin-bottom: 10px; color: var(--primary); font-size: 0.8rem;">
+                                <span><i class="fas fa-bed"></i> 2 Queen Beds</span>
+                                <span><i class="fas fa-expand"></i> 650 sqft</span>
+                                <span><i class="fas fa-child"></i> Kid Friendly</span>
+                            </div>
+                            <h3>Family Garden Suite</h3>
+                            <p>Perfect for families who enjoy nature. Features a direct entrance back to our lush
+                                gardens and two separate sleeping areas for privacy.</p>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-border); padding-top: 20px; margin-top: 20px;">
+                                <span class="room-price">₹6,200 <small
+                                        style="font-size: 0.7rem; color: var(--text-muted);">/ night</small></span>
+                                <div style="display: flex; gap: 10px;">
+                                    <a href="room-deluxe.html" class="btn btn-outline"
+                                        style="padding: 10px 15px; font-size: 0.75rem;">View Details</a>
+                                    <a href="booking.html?room=family" class="btn btn-primary"
+                                        style="padding: 10px 15px; font-size: 0.75rem;">Book Now</a>
+                                </div>
+                            </div>
+                            <div style="margin-top: 15px; display: flex; align-items: center; gap: 8px;">
+                                <input type="checkbox" id="compare3"
+                                    style="accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer;">
+                                <label for="compare3"
+                                    style="color: var(--text-muted); font-size: 0.85rem; cursor: pointer;">Compare</label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Room 4 -->
+                    <div class="room-card reveal active" data-category="business">
+                        <div class="room-img">
+                            <img src="./assets/spa.png" alt="Wellness Suite" style="filter: brightness(0.9);">
+                            <div
+                                style="position: absolute; top: 15px; left: 15px; background: #2ecc71; color: white; padding: 5px 15px; font-size: 0.8rem; font-weight: 600;">
+                                NEW</div>
+                        </div>
+                        <div class="room-info">
+                            <div
+                                style="display: flex; gap: 10px; margin-bottom: 10px; color: var(--primary); font-size: 0.8rem;">
+                                <span><i class="fas fa-spa"></i> Private Spa Area</span>
+                                <span><i class="fas fa-expand"></i> 550 sqft</span>
+                            </div>
+                            <h3>Wellness Retreat Suite</h3>
+                            <p>Indulge in relaxation. This suite includes in-room aromatherapy, a deep soaking tub, and
+                                priority booking for all spa treatments.</p>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-border); padding-top: 20px; margin-top: 20px;">
+                                <span class="room-price">₹5,800 <small
+                                        style="font-size: 0.7rem; color: var(--text-muted);">/ night</small></span>
+                                <div style="display: flex; gap: 10px;">
+                                    <a href="room-deluxe.html" class="btn btn-outline"
+                                        style="padding: 10px 15px; font-size: 0.75rem;">View Details</a>
+                                    <a href="contact.html" class="btn btn-primary"
+                                        style="padding: 10px 15px; font-size: 0.75rem;">Book Now</a>
+                                </div>
+                            </div>
+                            <div style="margin-top: 15px; display: flex; align-items: center; gap: 8px;">
+                                <input type="checkbox" id="compare4"
+                                    style="accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer;">
+                                <label for="compare4"
+                                    style="color: var(--text-muted); font-size: 0.85rem; cursor: pointer;">Compare</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compare Rooms Section -->
+                <div class="section-title" style="margin-top: 100px;">
+                    <span>Compare Your Stay</span>
+                    <h2 class="text-gradient">Compare Rooms</h2>
+                </div>
+                <div style="overflow-x: auto; margin-top: 40px;">
+                    <table style="width: 100%; border-collapse: collapse; min-width: 800px; color: var(--text-muted);">
+                        <thead>
+                            <tr style="border-bottom: 1px solid var(--glass-border);">
+                                <th style="text-align: left; padding: 20px; font-size: 1.2rem; color: var(--primary);">
+                                    Features</th>
+                                <th style="text-align: center; padding: 20px; color: white;">Deluxe Executive</th>
+                                <th style="text-align: center; padding: 20px; color: white;">Presidential Suite</th>
+                                <th style="text-align: center; padding: 20px; color: white;">Family Garden</th>
+                                <th style="text-align: center; padding: 20px; color: white;">Wellness Retreat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 20px; color: white; font-weight: 600;">Room Size</td>
+                                <td style="text-align: center; padding: 20px;">450 sqft</td>
+                                <td style="text-align: center; padding: 20px;">800 sqft</td>
+                                <td style="text-align: center; padding: 20px;">650 sqft</td>
+                                <td style="text-align: center; padding: 20px;">550 sqft</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 20px; color: white; font-weight: 600;">Bed Type</td>
+                                <td style="text-align: center; padding: 20px;">King Bed</td>
+                                <td style="text-align: center; padding: 20px;">King + Sofa</td>
+                                <td style="text-align: center; padding: 20px;">2 Queen Beds</td>
+                                <td style="text-align: center; padding: 20px;">King Bed</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 20px; color: white; font-weight: 600;">Max Occupancy</td>
+                                <td style="text-align: center; padding: 20px;">3 Adults</td>
+                                <td style="text-align: center; padding: 20px;">4 Adults</td>
+                                <td style="text-align: center; padding: 20px;">2 Adults, 2 Kids</td>
+                                <td style="text-align: center; padding: 20px;">2 Adults</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 20px; color: white; font-weight: 600;">View</td>
+                                <td style="text-align: center; padding: 20px;">City View</td>
+                                <td style="text-align: center; padding: 20px;">Infinity View</td>
+                                <td style="text-align: center; padding: 20px;">Garden View</td>
+                                <td style="text-align: center; padding: 20px;">Internal Courtyard</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 20px; color: white; font-weight: 600;">Amenities</td>
+                                <td style="text-align: center; padding: 20px;">Balcony, Work Desk</td>
+                                <td style="text-align: center; padding: 20px;">Butler, Terrace</td>
+                                <td style="text-align: center; padding: 20px;">Garden Access</td>
+                                <td style="text-align: center; padding: 20px;">In-room Spa, Tub</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 20px;"></td>
+                                <td style="text-align: center; padding: 20px;"><a href="contact.html"
+                                        class="btn btn-outline" style="padding: 8px 15px; font-size: 0.7rem;">Select</a>
+                                </td>
+                                <td style="text-align: center; padding: 20px;"><a href="contact.html"
+                                        class="btn btn-outline" style="padding: 8px 15px; font-size: 0.7rem;">Select</a>
+                                </td>
+                                <td style="text-align: center; padding: 20px;"><a href="contact.html"
+                                        class="btn btn-outline" style="padding: 8px 15px; font-size: 0.7rem;">Select</a>
+                                </td>
+                                <td style="text-align: center; padding: 20px;"><a href="contact.html"
+                                        class="btn btn-outline" style="padding: 8px 15px; font-size: 0.7rem;">Select</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: white; font-size: 2rem;">SARGAM<span>.</span></a>
+                    <p style="margin-top: 30px; line-height: 2;">
+                        Experience the pinnacle of luxury at Hotel Sargam. Our commitment to excellence ensures every
+                        stay is a masterpiece of comfort and sophistication.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/hotelsargamdhule" target="_blank" title="Facebook"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/hotelsargamdhule" target="_blank" title="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/hotelsargam" target="_blank" title="X (Twitter)"><i
+                                class="fab fa-x-twitter"></i></a>
+                        <a href="https://linkedin.com/company/hotelsargamdhule" target="_blank" title="LinkedIn"><i
+                                class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">The Hotel</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="rooms.html">Suites & Rooms</a></li>
+                        <li><a href="dining.html">Fine Dining</a></li>
+                        <li><a href="experiences.html">Experiences</a></li>
+                        <li><a href="amenities.html">Amenities</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="virtual-tour.html">Virtual Tour</a></li>
+                        <li><a href="contact.html">Concierge</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links" style="padding-left: 0;">
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 15px;"></i>
+                            Dhule-Surat Highway, Dhule, Maharashtra
+                        </li>
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-phone-alt" style="color: var(--primary); margin-right: 15px;"></i>
+                            +91 98765 43210
+                        </li>
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-envelope" style="color: var(--primary); margin-right: 15px;"></i>
+                            stay@hotelsargam.com
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>The Journal</h4>
+                    <p style="margin-bottom: 25px;">Join our exclusive circle for latest updates and elite offers.</p>
+                    <form class="newsletter-form" style="display: flex; gap: 0;">
+                        <input type="email" name="email" placeholder="Your Email Address"
+                            style="padding: 15px; border: 1px solid var(--glass-border); background: var(--glass); color: white; outline: none; flex: 1;"
+                            required>
+                        <button type="submit" class="btn btn-primary" style="padding: 10px 20px; border-radius: 0;">
+                            Join
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-grid">
+                    <p>&copy; 2025 Hotel Sargam Dhule. All Rights Reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms & Conditions</a>
+                        <a href="#">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Explore Menu Overlay (Moved to Body for correct z-index/stacking) -->
+    <div id="explore-overlay" class="explore-overlay">
+        <button class="close-explore"><i class="fas fa-times"></i></button>
+        <div class="explore-content">
+            <h2 class="serif text-gradient">Discover Sargam</h2>
+            <ul class="explore-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li>
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 10px 0;">
+                </li>
+                <li><a href="rooms.html"><i class="fas fa-bed"></i> Rooms & Suites</a></li>
+                <li><a href="dining.html"><i class="fas fa-utensils"></i> Fine Dining</a></li>
+                <li><a href="experiences.html"><i class="fas fa-glass-cheers"></i> Experiences</a></li>
+                <li><a href="amenities.html"><i class="fas fa-spa"></i> Amenities</a></li>
+                <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="virtual-tour.html"><i class="fas fa-vr-cardboard"></i> Virtual Tour</a></li>
+            </ul>
+            <div class="explore-footer">
+                <p>Experience the essence of luxury in Dhule.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script type="module" src="./src/features.js"></script>
+    <script type="module" src="./src/main.js?v=3.4"></script>
+</body>
+
+</html>

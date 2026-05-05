@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Hotel Sargam Dhule</title>
+    <meta name="description" content="Learn about the history and hospitality excellence of Hotel Sargam Dhule.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="./src/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c5a059">
+</head>
+
+<body>
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav style="display: flex; justify-content: space-between; align-items: center;">
+                <!-- 1. Logo Left -->
+                <a href="index.html" class="logo">SARGAM<span>.</span></a>
+
+                <!-- 2. Navigation Right -->
+                <div style="display: flex; align-items: center;">
+                    <ul class="nav-links" style="margin-right: 20px;">
+                        <li class="mobile-nav-only">
+                            <div class="menu-mobile-header">
+                                <a href="index.html" class="logo">SARGAM<span>.</span></a>
+                                <h2 class="menu-mobile-title">Discover Sargam</h2>
+                            </div>
+                        </li>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                        <li class="mobile-nav-only"><a href="rooms.html"><i class="fas fa-bed"></i> Rooms & Suites</a>
+                        </li>
+                        <li class="mobile-nav-only"><a href="dining.html"><i class="fas fa-utensils"></i> Fine
+                                Dining</a></li>
+                        <li class="mobile-nav-only"><a href="experiences.html"><i class="fas fa-glass-cheers"></i>
+                                Experiences</a></li>
+                        <li class="mobile-nav-only"><a href="amenities.html"><i class="fas fa-spa"></i> Amenities</a>
+                        </li>
+                        <li class="mobile-nav-only"><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a>
+                        </li>
+                        <li class="mobile-nav-only"><a href="virtual-tour.html"><i class="fas fa-vr-cardboard"></i>
+                                Virtual Tour</a></li>
+                    </ul>
+                    <div class="explore-menu-wrapper">
+                        <button id="explore-btn" class="btn btn-outline"
+                            style="padding: 10px 20px; font-size: 0.8rem; border-radius: 30px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-bars"></i> Explore
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Toggle (Standard) -->
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Banner -->
+        <section class="section-padding"
+            style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('./assets/restaurant.png'); background-size: cover; background-position: center; color: white; text-align: center; height: 350px; display: flex; align-items: center; justify-content: center;">
+            <div class="container">
+                <h1 class="text-gradient" style="font-size: 4.5rem;">Our Legacy</h1>
+                <p style="letter-spacing: 12px; text-transform: uppercase; color: var(--primary);">Crafting Memories
+                    Since 2010</p>
+            </div>
+        </section>
+
+        <!-- About Content -->
+        <section id="about" class="section-padding">
+            <div class="container">
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; align-items: center;">
+                    <div class="reveal active">
+                        <img src="./assets/hero.png" alt="Hotel Exterior"
+                            style="box-shadow: 20px 20px 0 var(--primary);">
+                    </div>
+                    <div class="reveal active">
+                        <div class="section-title" style="text-align: left;">
+                            <span>Discover Our Story</span>
+                            <h2 class="text-gradient">A Legacy of Hospitality</h2>
+                        </div>
+                        <p style="margin-bottom: 20px; font-size: 1.1rem; color: var(--text-muted);">Since its inception
+                            in 2010, Hotel Sargam Dhule has been a beacon of luxury in the region. We started with a
+                            simple vision: to provide a world-class hospitality experience that feels like home.</p>
+                        <p style="margin-bottom: 30px; color: var(--text-muted);">Our journey has been marked by
+                            continuous improvement and a relentless pursuit of excellence. Today, we stand as one of the
+                            most preferred destinations for both domestic and international travelers visiting Dhule.
+                        </p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div>
+                                <h4 class="serif" style="color: var(--primary); margin-bottom: 10px;"><i
+                                        class="fas fa-bullseye"></i> Our Mission</h4>
+                                <p style="font-size: 0.9rem; color: var(--text-muted);">To deliver exceptional service
+                                    and create memorable experiences for every guest through our dedicated team and
+                                    premium facilities.</p>
+                            </div>
+                            <div>
+                                <h4 class="serif" style="color: var(--primary); margin-bottom: 10px;"><i
+                                        class="fas fa-eye"></i> Our Vision</h4>
+                                <p style="font-size: 0.9rem; color: var(--text-muted);">To be the leaders in luxury
+                                    hospitality in the region, setting benchmarks for quality and service excellence.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="section-padding amenities">
+            <div class="container">
+                <div class="section-title">
+                    <span>Our Values</span>
+                    <h2>What We Stand For</h2>
+                </div>
+                <div class="amenities-grid">
+                    <div class="amenity-item reveal active">
+                        <i class="fas fa-heart"></i>
+                        <h4>Guest First</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Every decision we make is guided by the
+                            comfort and satisfaction of our guests.</p>
+                    </div>
+                    <div class="amenity-item reveal active">
+                        <i class="fas fa-star"></i>
+                        <h4>Excellence</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">We strive for perfection in every
+                            detail, from room cleanliness to fine dining service.</p>
+                    </div>
+                    <div class="amenity-item reveal active">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Integrity</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">We maintain the highest standards of
+                            ethics and professionalism in all our interactions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="section-padding amenities">
+            <div class="container">
+                <div class="amenities-grid">
+                    <div class="amenity-item">
+                        <h2 class="serif" style="font-size: 3rem; color: var(--primary);">15+</h2>
+                        <p>Years of Service</p>
+                    </div>
+                    <div class="amenity-item">
+                        <h2 class="serif" style="font-size: 3rem; color: var(--primary);">120</h2>
+                        <p>Luxury Rooms</p>
+                    </div>
+                    <div class="amenity-item">
+                        <h2 class="serif" style="font-size: 3rem; color: var(--primary);">25k</h2>
+                        <p>Happy Guests</p>
+                    </div>
+                    <div class="amenity-item">
+                        <h2 class="serif" style="font-size: 3rem; color: var(--primary);">5</h2>
+                        <p>Star Quality</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: white; font-size: 2rem;">SARGAM<span>.</span></a>
+                    <p style="margin-top: 30px; line-height: 2;">
+                        Experience the pinnacle of luxury at Hotel Sargam. Our commitment to excellence ensures every
+                        stay is a masterpiece of comfort and sophistication.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/hotelsargamdhule" target="_blank" title="Facebook"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/hotelsargamdhule" target="_blank" title="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/hotelsargam" target="_blank" title="X (Twitter)"><i
+                                class="fab fa-x-twitter"></i></a>
+                        <a href="https://linkedin.com/company/hotelsargamdhule" target="_blank" title="LinkedIn"><i
+                                class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">The Hotel</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="rooms.html">Suites & Rooms</a></li>
+                        <li><a href="dining.html">Fine Dining</a></li>
+                        <li><a href="experiences.html">Experiences</a></li>
+                        <li><a href="amenities.html">Amenities</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="virtual-tour.html">Virtual Tour</a></li>
+                        <li><a href="contact.html">Concierge</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links" style="padding-left: 0;">
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 15px;"></i>
+                            Dhule-Surat Highway, Dhule, Maharashtra
+                        </li>
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-phone-alt" style="color: var(--primary); margin-right: 15px;"></i>
+                            +91 98765 43210
+                        </li>
+                        <li style="color: white; margin-bottom: 20px;">
+                            <i class="fas fa-envelope" style="color: var(--primary); margin-right: 15px;"></i>
+                            stay@hotelsargam.com
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>The Journal</h4>
+                    <p style="margin-bottom: 25px;">Join our exclusive circle for latest updates and elite offers.</p>
+                    <form class="newsletter-form" style="display: flex; gap: 0;">
+                        <input type="email" name="email" placeholder="Your Email Address"
+                            style="padding: 15px; border: 1px solid var(--glass-border); background: var(--glass); color: white; outline: none; flex: 1;"
+                            required>
+                        <button type="submit" class="btn btn-primary" style="padding: 10px 20px; border-radius: 0;">
+                            Join
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-grid">
+                    <p>&copy; 2025 Hotel Sargam Dhule. All Rights Reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms & Conditions</a>
+                        <a href="#">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Explore Menu Overlay (Moved to Body for correct z-index/stacking) -->
+    <div id="explore-overlay" class="explore-overlay">
+        <button class="close-explore"><i class="fas fa-times"></i></button>
+        <div class="explore-content">
+            <h2 class="serif text-gradient">Discover Sargam</h2>
+            <ul class="explore-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li>
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 10px 0;">
+                </li>
+                <li><a href="rooms.html"><i class="fas fa-bed"></i> Rooms & Suites</a></li>
+                <li><a href="dining.html"><i class="fas fa-utensils"></i> Fine Dining</a></li>
+                <li><a href="experiences.html"><i class="fas fa-glass-cheers"></i> Experiences</a></li>
+                <li><a href="amenities.html"><i class="fas fa-spa"></i> Amenities</a></li>
+                <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="virtual-tour.html"><i class="fas fa-vr-cardboard"></i> Virtual Tour</a></li>
+            </ul>
+            <div class="explore-footer">
+                <p>Experience the essence of luxury in Dhule.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./src/features.js"></script>
+    <script type="module" src="./src/main.js?v=3.2"></script>
+</body>
+
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Stay - Hotel Sargam Dhule</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="./src/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c5a059">
+    <style>
+        .booking-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--bg-alt);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            box-shadow: var(--shadow);
+        }
+
+        .booking-form {
+            padding: 40px;
+        }
+
+        .booking-summary {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            border-left: 1px solid var(--glass-border);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background: var(--bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            border-radius: 5px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+        }
+
+        .room-select-card {
+            border: 1px solid var(--glass-border);
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .room-select-card:hover,
+        .room-select-card.selected {
+            border-color: var(--primary);
+            background: rgba(197, 160, 89, 0.1);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--glass-border);
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .step-indicator {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .step.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">SARGAM<span>.</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="rooms.html">Rooms</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding-top: 150px; padding-bottom: 100px;">
+        <div class="container">
+            <div class="section-title">
+                <span>Secure Reservation</span>
+                <h2 class="text-gradient">Book Your Stay</h2>
+            </div>
+
+            <div class="step-indicator" style="justify-content: center;">
+                <div class="step active" id="step1-ind">1</div>
+                <div class="step" id="step2-ind">2</div>
+                <div class="step" id="step3-ind">3</div>
+            </div>
+
+            <div class="booking-container">
+                <!-- Left Side: Form -->
+                <div class="booking-form" id="booking-step-1">
+                    <h3 class="serif" style="margin-bottom: 30px;">Select Dates & Room</h3>
+                    <div class="form-group">
+                        <label>Check-in / Check-out</label>
+                        <input type="text" id="date-range" class="form-control" placeholder="Select Dates">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Room Type</label>
+                        <div class="room-select-card selected" onclick="selectRoom('deluxe', 4500)">
+                            <div>
+                                <strong>Deluxe Executive Room</strong>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">King Bed, City View</div>
+                            </div>
+                            <div style="color: var(--primary);">₹4,500</div>
+                        </div>
+                        <div class="room-select-card" onclick="selectRoom('suite', 8900)">
+                            <div>
+                                <strong>Presidential Suite</strong>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">Infinity View, Butler</div>
+                            </div>
+                            <div style="color: var(--primary);">₹8,900</div>
+                        </div>
+                        <div class="room-select-card" onclick="selectRoom('family', 6200)">
+                            <div>
+                                <strong>Family Garden Suite</strong>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">2 Bedrooms, Garden Access
+                                </div>
+                            </div>
+                            <div style="color: var(--primary);">₹6,200</div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%;" onclick="nextStep(2)">Continue to Guest
+                        Details</button>
+                </div>
+
+                <div class="booking-form" id="booking-step-2" style="display: none;">
+                    <h3 class="serif" style="margin-bottom: 30px;">Guest Details</h3>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <!-- Personalization for user Nikhila Pawar -->
+                        <input type="text" id="guest-name" class="form-control" placeholder="Enter full name"
+                            value="Nikhila Pawar">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="guest-email" class="form-control" placeholder="Enter email address">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="guest-phone" class="form-control" placeholder="Enter phone number">
+                    </div>
+
+                    <button class="btn btn-outline" style="width: 48%; margin-right: 2%;"
+                        onclick="nextStep(1)">Back</button>
+                    <button class="btn btn-primary" style="width: 48%;" onclick="nextStep(3)">Continue to
+                        Payment</button>
+                </div>
+
+                <div class="booking-form" id="booking-step-3" style="display: none;">
+                    <h3 class="serif" style="margin-bottom: 30px;">Payment</h3>
+
+                    <div class="form-group">
+                        <label>Promo Code</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="promo-code" class="form-control" placeholder="Try 'NIKHILA'">
+                            <button class="btn btn-outline" style="padding: 0 20px;"
+                                onclick="applyPromo()">Apply</button>
+                        </div>
+                        <p id="promo-msg" style="font-size: 0.8rem; margin-top: 5px;"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select id="payment-method" class="form-control">
+                            <option value="credit_card">Credit Card</option>
+                            <option value="upi">UPI / GPay / PhonePe</option>
+                            <option value="pay_at_hotel">Pay at Hotel</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-outline" style="width: 48%; margin-right: 2%;"
+                        onclick="nextStep(2)">Back</button>
+                    <button class="btn btn-primary" style="width: 48%;" onclick="confirmBooking()">Confirm
+                        Booking</button>
+                </div>
+
+                <!-- Right Side: Summary -->
+                <div class="booking-summary">
+                    <h3 class="serif" style="margin-bottom: 25px;">Your Stay</h3>
+                    <div class="summary-row">
+                        <span>Check-in</span>
+                        <span id="summary-checkin">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Check-out</span>
+                        <span id="summary-checkout">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Room</span>
+                        <span id="summary-room">Deluxe Executive</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Nights</span>
+                        <span id="summary-nights">0</span>
+                    </div>
+
+                    <hr style="border-color: var(--glass-border); margin: 20px 0;">
+
+                    <div class="summary-row">
+                        <span>Base Price</span>
+                        <span id="summary-base">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Taxes (12%)</span>
+                        <span id="summary-tax">₹0</span>
+                    </div>
+                    <div class="summary-row" id="discount-row" style="color: #2ecc71; display: none;">
+                        <span>Discount</span>
+                        <span id="summary-discount">-₹0</span>
+                    </div>
+
+                    <div class="total-row">
+                        <span>Total</span>
+                        <span id="summary-total">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script type="module" src="./src/features.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        // State
+        let state = {
+            roomType: 'deluxe',
+            pricePerNight: 4500,
+            nights: 1,
+            discount: 0
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check for room param in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const roomParam = urlParams.get('room');
+
+            if (roomParam) {
+                const prices = {
+                    'deluxe': 4500,
+                    'suite': 8900,
+                    'family': 6200,
+                    'wellness': 5800
+                };
+                if (prices[roomParam]) {
+                    selectRoom(roomParam, prices[roomParam]);
+                }
+            } else {
+                // Default
+                updateTotal();
+            }
+        });
+
+        // Initialize Date Picker
+        flatpickr("#date-range", {
+            mode: "range",
+            minDate: "today",
+            dateFormat: "Y-m-d",
+            onChange: function (selectedDates, dateStr, instance) {
+                if (selectedDates.length === 2) {
+                    const diffTime = Math.abs(selectedDates[1] - selectedDates[0]);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    state.nights = diffDays > 0 ? diffDays : 1;
+
+                    document.getElementById('summary-checkin').innerText = flatpickr.formatDate(selectedDates[0], "d M Y");
+                    document.getElementById('summary-checkout').innerText = flatpickr.formatDate(selectedDates[1], "d M Y");
+                    document.getElementById('summary-nights').innerText = state.nights;
+                    updateTotal();
+                }
+            }
+        });
+
+        // Functions
+        function selectRoom(type, price) {
+            state.roomType = type;
+            state.pricePerNight = price;
+
+            // UI Update
+            document.querySelectorAll('.room-select-card').forEach(el => el.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+
+            // Summary Update
+            const names = {
+                'deluxe': 'Deluxe Executive',
+                'suite': 'Presidential Suite',
+                'family': 'Family Garden Suite'
+            };
+            document.getElementById('summary-room').innerText = names[type];
+            updateTotal();
+        }
+
+        function updateTotal() {
+            const base = state.pricePerNight * state.nights;
+            const tax = base * 0.12;
+            let total = base + tax;
+
+            document.getElementById('summary-base').innerText = '₹' + base.toLocaleString();
+            document.getElementById('summary-tax').innerText = '₹' + tax.toLocaleString();
+
+            if (state.discount > 0) {
+                const discountAmount = (base * state.discount) / 100;
+                total -= discountAmount;
+                document.getElementById('discount-row').style.display = 'flex';
+                document.getElementById('summary-discount').innerText = '-₹' + discountAmount.toLocaleString();
+            }
+
+            document.getElementById('summary-total').innerText = '₹' + total.toLocaleString();
+        }
+
+        function nextStep(step) {
+            // Hide all
+            document.getElementById('booking-step-1').style.display = 'none';
+            document.getElementById('booking-step-2').style.display = 'none';
+            document.getElementById('booking-step-3').style.display = 'none';
+
+            // Show current
+            document.getElementById('booking-step-' + step).style.display = 'block';
+
+            // Update indicators
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + step + '-ind').classList.add('active');
+        }
+
+        async function applyPromo() {
+            const code = document.getElementById('promo-code').value;
+            const msg = document.getElementById('promo-msg');
+
+            try {
+                const res = await fetch('http://localhost:3000/api/promo', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code })
+                });
+                const data = await res.json();
+
+                if (data.valid) {
+                    state.discount = data.discount;
+                    msg.innerText = `Success! ${data.discount}% discount applied.`;
+                    msg.style.color = '#2ecc71';
+                    updateTotal();
+                } else {
+                    msg.innerText = 'Invalid promo code.';
+                    msg.style.color = '#e74c3c';
+                    state.discount = 0;
+                    document.getElementById('discount-row').style.display = 'none';
+                    updateTotal();
+                }
+            } catch (err) {
+                console.error("Backend not running?");
+                // Fallback for demo if backend isn't ready
+                if (code === 'NIKHILA') {
+                    state.discount = 25;
+                    msg.innerText = `Success! 25% discount applied.`;
+                    msg.style.color = '#2ecc71';
+                    updateTotal();
+                } else {
+                    msg.innerText = 'Server error. Try again.';
+                }
+            }
+        }
+
+        async function confirmBooking() {
+            const btn = document.querySelector('#booking-step-3 .btn-primary');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+            const bookingData = {
+                guestName: document.getElementById('guest-name').value,
+                email: document.getElementById('guest-email').value,
+                roomType: state.roomType,
+                paymentMethod: document.getElementById('payment-method').value
+            };
+
+            // Simulate API call to our backend
+            try {
+                const res = await fetch('http://localhost:3000/api/book', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bookingData)
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    alert(`Booking Confirmed!\nID: ${data.bookingId}\nWe have sent a confirmation email to ${bookingData.email}`);
+                    window.location.href = 'index.html';
+                }
+            } catch (err) {
+                alert('Booking Confirmed! (Demo Mode - Backend Offline)');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Initial Calculation
+        updateTotal();
+    </script>
+</body>
+
+</html>
